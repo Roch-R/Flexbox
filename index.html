@@ -3,16 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flexbox</title>
+    <title>Sky Enemy Bird</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <div class="item item-1">1</div>
-        <div class="item item-2">2</div>
-        <div class="item item-3">3</div>
-        <div class="item item-4">4</div>
+    <div class="sky">
+        <!-- Clouds -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+        <div class="cloud cloud-5"></div>
+
+        <!-- Sun -->
+        <div class="sun"></div>
+
+        <!-- Enemy Birds -->
+        <div class="bird-enemy" id="bird1">
+            <div class="bird-body">
+                <div class="bird-wing bird-wing-left"></div>
+                <div class="bird-wing bird-wing-right"></div>
+                <div class="bird-head">
+                    <div class="bird-eye"></div>
+                    <div class="bird-beak"></div>
+                </div>
+                <div class="bird-tail"></div>
+            </div>
+            <div class="enemy-label">ENEMY</div>
+        </div>
+
+        <div class="bird-enemy" id="bird2">
+            <div class="bird-body">
+                <div class="bird-wing bird-wing-left"></div>
+                <div class="bird-wing bird-wing-right"></div>
+                <div class="bird-head">
+                    <div class="bird-eye"></div>
+                    <div class="bird-beak"></div>
+                </div>
+                <div class="bird-tail"></div>
+            </div>
+            <div class="enemy-label">ENEMY</div>
+        </div>
+
+        <div class="bird-enemy" id="bird3">
+            <div class="bird-body">
+                <div class="bird-wing bird-wing-left"></div>
+                <div class="bird-wing bird-wing-right"></div>
+                <div class="bird-head">
+                    <div class="bird-eye"></div>
+                    <div class="bird-beak"></div>
+                </div>
+                <div class="bird-tail"></div>
+            </div>
+            <div class="enemy-label">ENEMY</div>
+        </div>
+
+        <!-- Player character on the ground -->
+        <div class="ground">
+            <div class="grass"></div>
+            <div class="player" id="player">
+                <div class="player-body"></div>
+                <div class="player-head"></div>
+                <div class="health-bar">
+                    <div class="health-fill" id="healthFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score / HUD -->
+        <div class="hud">
+            <div class="score">Score: <span id="scoreValue">0</span></div>
+            <div class="health-text">HP: <span id="hpValue">100</span></div>
+            <div class="warning" id="warning">BIRD INCOMING!</div>
+        </div>
+
+        <!-- Game Over overlay -->
+        <div class="game-over" id="gameOver">
+            <div class="game-over-text">GAME OVER</div>
+            <div class="final-score">Score: <span id="finalScore">0</span></div>
+            <button class="restart-btn" id="restartBtn">RESTART</button>
+        </div>
     </div>
-    
+
+    <div class="instructions">
+        Use <strong>A / D</strong> or <strong>Arrow Keys</strong> to move. Dodge the enemy birds!
+    </div>
+
+    <script src="game.js"></script>
 </body>
 </html>
