@@ -1,18 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flexbox</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Studio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(255, 255, 255, 0.08);
+      --accent: #7c3aed;
+      --accent-2: #22d3ee;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --glow: 0 0 40px rgba(124, 58, 237, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #1f2937 0%, #0b1020 50%, #070b16 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 8vw;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(11, 16, 32, 0.9), rgba(11, 16, 32, 0.6));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      z-index: 5;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--glow);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+      padding: 80px 8vw 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn.primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #05060c;
+      box-shadow: var(--glow);
+    }
+
+    .btn.ghost {
+      border-color: rgba(148, 163, 184, 0.4);
+      color: var(--text);
+    }
+
+    .hero-card {
+      padding: 28px;
+      background: var(--card);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.45);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      background: rgba(15, 23, 42, 0.6);
+      padding: 18px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .section {
+      padding: 60px 8vw;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .feature {
+      padding: 24px;
+      background: var(--card);
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .feature span {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.2);
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    .cta-banner {
+      margin: 40px 8vw 80px;
+      padding: 40px;
+      border-radius: 24px;
+      background: linear-gradient(120deg, rgba(124, 58, 237, 0.3), rgba(34, 211, 238, 0.2));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    footer {
+      padding: 24px 8vw 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="item item-1">1</div>
-        <div class="item item-2">2</div>
-        <div class="item item-3">3</div>
-        <div class="item item-4">4</div>
+  <header>
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <span>Nova Studio</span>
     </div>
-    
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Designing bold digital experiences for modern teams.</h1>
+      <p>
+        Nova Studio blends strategy, motion, and rapid prototyping to craft immersive
+        product launches, brand refreshes, and UI systems.
+      </p>
+      <div class="cta-group">
+        <a class="btn primary" href="#contact">Start a project</a>
+        <a class="btn ghost" href="#work">View case studies</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h2>Launch dashboard</h2>
+      <p class="section-subtitle">
+        Live metrics from our latest product sprint, showing velocity and impact.
+      </p>
+      <div class="stat-grid">
+        <div class="stat">
+          <h3>4.8x</h3>
+          <p>Engagement</p>
+        </div>
+        <div class="stat">
+          <h3>72h</h3>
+          <p>Prototype</p>
+        </div>
+        <div class="stat">
+          <h3>18</h3>
+          <p>Teams</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2 class="section-title">What we build</h2>
+    <p class="section-subtitle">
+      From concept to launch, we partner with startups and enterprises to deliver
+      memorable products that feel effortless.
+    </p>
+    <div class="feature-grid">
+      <div class="feature">
+        <span>Strategy</span>
+        <h3>Brand + product vision</h3>
+        <p>Align every touchpoint with a clear story, positioning, and roadmap.</p>
+      </div>
+      <div class="feature">
+        <span>Design</span>
+        <h3>UI systems + motion</h3>
+        <p>Create reusable components and motion principles for sleek interfaces.</p>
+      </div>
+      <div class="feature">
+        <span>Build</span>
+        <h3>Rapid prototyping</h3>
+        <p>Validate ideas quickly with interactive, production-ready prototypes.</p>
+      </div>
+      <div class="feature">
+        <span>Launch</span>
+        <h3>Growth-ready rollout</h3>
+        <p>Deliver polished experiences with a measurable launch strategy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <h2 class="section-title">Featured launches</h2>
+    <p class="section-subtitle">
+      Our team moves fast with teams that move faster. Here are recent projects that
+      pushed the boundaries of product storytelling.
+    </p>
+    <div class="feature-grid">
+      <div class="feature">
+        <span>Orbit</span>
+        <h3>AI finance copilots</h3>
+        <p>End-to-end product flow built for real-time analytics and trust.</p>
+      </div>
+      <div class="feature">
+        <span>Aster</span>
+        <h3>Streaming rebrand</h3>
+        <p>A cinematic identity system paired with a responsive design kit.</p>
+      </div>
+      <div class="feature">
+        <span>Pulse</span>
+        <h3>Wellness platform</h3>
+        <p>Adaptive onboarding journeys with personalized coaching moments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner" id="contact">
+    <div>
+      <h2>Ready to craft the next big launch?</h2>
+      <p class="section-subtitle">
+        Share your vision and we will respond with a custom sprint plan in 48 hours.
+      </p>
+    </div>
+    <a class="btn primary" href="mailto:hello@novastudio.com">Book a discovery call</a>
+  </section>
+
+  <footer>
+    <span>Nova Studio © 2024 — Crafted in the cloud.</span>
+    <span id="insights">Weekly insights • hello@novastudio.com</span>
+  </footer>
 </body>
 </html>
